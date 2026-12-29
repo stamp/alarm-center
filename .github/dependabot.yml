@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # The only ecosystem in this repo: the integration has no runtime
+  # dependencies (manifest requirements is empty) and the frontend is plain
+  # custom elements with no build step, so there is nothing for npm, pip or
+  # gomod to track.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      non-major:
+        update-types:
+          - minor
+          - patch
